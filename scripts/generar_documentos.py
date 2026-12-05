@@ -233,13 +233,54 @@ def pulir_docx(ruta: Path, tam_tabla: float = 9):
         if p._p.xpath(".//w:drawing"):
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True
+    # Una fila de tabla no se corta entre dos páginas
+    for tabla in doc.tables:
+        for fila in tabla.rows:
+            trpr = fila._tr.get_or_add_trPr()
+            if trpr.find(qn("w:cantSplit")) is None:
+                trpr.append(OxmlElement("w:cantSplit"))
+    # Los párrafos que presentan lo que sigue («Licencias.», «… así:») y los títulos de tabla
+    # no quedan solos al pie de una página
+    for p in doc.paragraphs:
+        texto = p.text.strip()
+        con_texto = [r for r in p.runs if r.text.strip()]
+        solo_negrita = bool(con_texto) and all(r.bold for r in con_texto) and len(texto) < 80
+        siguiente = p._p.getnext()
+        antes_de_ecuacion = siguiente is not None and bool(siguiente.xpath("./m:oMathPara | ./m:oMath"))
+        if texto and (texto.endswith(":") or solo_negrita or antes_de_ecuacion or p.style.name == "Table Caption"):
+            p.paragraph_format.keep_with_next = True
     doc.save(ruta)
+
+
+FUENTES_PDF = {"arial", "arial bold", "arial italic", "arial bold italic", "courier new", "courier new bold",
+               "courier new italic", "courier new bold italic",
+               "arialbd", "ariali", "arialbi", "cour", "courbd", "couri", "courbi"}  # nombres de msttcorefonts
+CARPETAS_FUENTES = [Path("/System/Library/Fonts/Supplemental"), Path("/Library/Fonts"),
+                    Path("/usr/share/fonts/truetype/msttcorefonts")]
+
+
+def _perfil_libreoffice() -> Path:
+    """Perfil propio de LibreOffice con Arial y Courier New copiadas a su carpeta de fuentes.
+
+    En macOS, LibreOffice a veces no ve las fuentes de /System/Library/Fonts/Supplemental y reemplaza
+    Arial por Liberation Sans (mismas medidas, otro nombre). Copiándolas al perfil, el PDF lleva Arial.
+    """
+    perfil = Path(tempfile.gettempdir()) / "perfil_libreoffice_informes"
+    destino = perfil / "user" / "fonts"
+    destino.mkdir(parents=True, exist_ok=True)
+    for carpeta in CARPETAS_FUENTES:
+        if carpeta.is_dir():
+            for f in carpeta.glob("*.ttf"):
+                if f.stem.lower() in FUENTES_PDF and not (destino / f.name).exists():
+                    shutil.copyfile(f, destino / f.name)  # sin copiar permisos: las del sistema son protegidas
+    return perfil
 
 
 def a_pdf(docx: Path) -> Path:
     soffice = shutil.which("soffice") or "/Applications/LibreOffice.app/Contents/MacOS/soffice"
-    subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", str(docx.parent), str(docx)],
-                   check=True, capture_output=True)
+    perfil = _perfil_libreoffice().as_uri()
+    subprocess.run([soffice, f"-env:UserInstallation={perfil}", "--headless", "--convert-to", "pdf",
+                    "--outdir", str(docx.parent), str(docx)], check=True, capture_output=True)
     return docx.with_suffix(".pdf")
 
 

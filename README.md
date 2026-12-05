@@ -159,7 +159,7 @@ Los scripts de documentación usan dependencias opcionales: `pip install -r requ
 
 - Semilla fija (`config.yaml → datos.semilla`). La división por sesiones es determinista y queda registrada en `data/splits.csv`.
 - `models/` contiene todo lo necesario para correr la app sin volver a entrenar.
-- Las 648 fotos propias (1,3 GB) no se suben al repositorio. Se comparten aparte (enlace: COMPLETAR). Con ellas, `run.py todo` regenera todos los resultados.
+- Las 648 fotos propias (1,3 GB) no se suben al repositorio, por su tamaño y porque muestran el interior de la casa del autor. Están disponibles a pedido para la evaluación, y `data/splits.csv` registra cada archivo con su clase, su sesión y su conjunto. Con las fotos en `data/fotos/`, `run.py todo` regenera todos los resultados.
 
 ## Ética, privacidad y licencias
 

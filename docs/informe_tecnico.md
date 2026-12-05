@@ -515,9 +515,10 @@ La «confianza» que se muestra es la similitud coseno promedio con los tres vec
 El repositorio tiene esta estructura (detalles en el `README.md`):
 
 ```
-run.py                 # verificar | entrenar | exportar | evaluar | experimentos | todo | app
+run.py                 # entrada única: pipeline (todo y sus pasos), app y presentar
+presentar.command      # demostración en un solo paso (presentar.bat en Windows)
 config.yaml            # rutas, semilla, hiperparámetros y umbrales
-src/                   # pipeline: datos, modelos, entrenamiento, umbral, exportación, evaluación
+src/                   # pipeline: datos, modelos, umbral, exportación y evaluación
 app/servidor.py        # FastAPI (API + archivos estáticos, HTTPS opcional)
 app/static/            # interfaz: index.html, estilos.css, app.js
 fichas/                # productos.json + esquema.json
@@ -527,7 +528,7 @@ scripts/               # objetos ajenos, diagramas, capturas y documentos
 docs/                  # protocolo, informes, guion y guía de defensa
 ```
 
-`python run.py app --https` levanta la app con un certificado autofirmado. Desde el celular, conectado a la misma red Wi-Fi, se abre `https://<IP-de-la-computadora>:8000`, que permite la cámara en vivo.
+`python run.py app --https` levanta la app con un certificado autofirmado. Desde el celular, conectado a la misma red Wi-Fi, se abre `https://<IP-de-la-computadora>:8000`, que permite la cámara en vivo. Para la demostración, `presentar.command` hace todo en un solo paso: prueba el modelo, levanta el servidor HTTPS y muestra un código QR para abrir la app desde el celular.
 
 ## 7. Evaluación experimental (C7)
 
@@ -701,10 +702,12 @@ El trabajo llega a cinco conclusiones:
 **Reproducibilidad.** El repositorio incluye:
 
 - un README con la instalación y los pasos;
-- `requirements.txt` con versiones mínimas;
+- `requirements.txt` (pipeline completo) y `requirements-app.txt` (solo la app, sin PyTorch), con versiones mínimas;
 - `config.yaml` con todos los hiperparámetros y la semilla (42);
 - la división exacta en `data/splits.csv`;
 - los modelos entrenados en `models/`: galería, metadatos, pesos de PyTorch y ONNX.
+
+Las 648 fotos propias (1,3 GB) no están en el repositorio, por su tamaño y porque muestran el interior de la casa del autor; están disponibles a pedido. Para usar la app no hacen falta: alcanza con los modelos de `models/`.
 
 Un único comando, `python run.py todo`, regenera la división, los modelos, la exportación, las métricas, las figuras y los experimentos. Tarda unos 4,5 minutos en una Mac con Apple M5 Pro; el código usa CUDA o CPU si no hay MPS. Las cifras de este informe salen de `results/resumen.md` y `results/experimentos/experimentos.md`, generados por ese comando.
 
