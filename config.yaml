@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# Configuración central del proyecto. Las rutas relativas se resuelven
+# respecto de la carpeta donde está este archivo.
+# ---------------------------------------------------------------------------
+
+rutas:
+  fotos: data/fotos                # data/fotos/<id_producto>/<sesion>/*.jpg
+  condiciones: data/condiciones    # (opcional) data/condiciones/<condicion>/<id_producto>/*.jpg
+  desconocidos_externos: data/desconocidos_externos  # objetos ajenos de Caltech-256 (ver su LEEME.md)
+  fichas: fichas/productos.json
+  splits: data/splits.csv          # se genera con `python run.py verificar`
+  modelos: models
+  resultados: results
+
+datos:
+  carpeta_desconocidos: _desconocidos   # objetos que NO son ninguno de los productos
+  extensiones: [.jpg, .jpeg, .png, .heic, .heif, .webp]
+  minimo_recomendado_por_producto: 30
+  semilla: 42
+  # División sin fuga de datos: cada SESIÓN de fotos va entera a un solo conjunto.
+  #  auto   -> con >=3 sesiones: la última a prueba, la anteúltima a validación, el resto a entrenamiento
+  #  manual -> se usan las listas de abajo (nombres de subcarpeta de sesión)
+  split:
+    modo: auto
+    test: []        # ej. [sesion3]
+    val: []         # ej. [sesion2]
+    val_fraccion_si_faltan_sesiones: 0.2
+
+# Preprocesamiento común: redimensionar el lado corto a tam/recorte y recortar el centro (tam x tam)
+preprocesamiento:
+  tam_imagen: 224
+  recorte: 0.875          # 1.0 = conserva todo el lado corto
+
+# Modelo que usa la app: auto | embeddings | clasificador
+#  auto -> el de mejor desempeño en VALIDACIÓN (conocidos bien reconocidos + desconocidos rechazados)
+modelo_app: auto
+
+embeddings:                 # Modelo principal: DINOv2 + similitud coseno
+  backbone: vit_small_patch14_dinov2.lvd142m
+  metodo: knn               # knn | prototipo
+  k: 3                      # vecinos por clase que se promedian (método knn)
+
+clasificador:               # Línea base: CNN con transfer learning
+  backbone: mobilenetv3_large_100
+  epocas: 20
+  epocas_congelado: 4       # primeras épocas: solo se entrena la cabeza
+  batch: 32
+  pasos_minimos_por_epoca: 20  # con pocas fotos, cada época recorre el set varias veces (con aumento distinto)
+  lr_cabeza: 1.0e-3
+  lr_backbone: 1.0e-4
+  weight_decay: 1.0e-4
+  paciencia: 6              # early stopping sobre la pérdida de validación
+  volteo_horizontal: false  # false si los productos tienen texto/logos
+
+umbral:
+  # balanceado: maximiza (conocidos aceptados y bien clasificados + desconocidos rechazados) / 2
+  # Si no hay fotos de desconocidos se usa el percentil indicado de los puntajes correctos de validación.
+  percentil_sin_desconocidos: 5
+
+exportacion:
+  opset: 18
+  cuantizar_int8: true
+  tolerancia_acuerdo_int8: 0.99   # se usa INT8 solo si coincide con FP32 en >= 99 % de validación
+
+app:
+  host: 0.0.0.0
+  puerto: 8000
+  backend: onnx             # onnx | torch

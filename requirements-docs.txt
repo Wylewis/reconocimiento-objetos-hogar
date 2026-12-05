@@ -1,0 +1,6 @@
+# Opcional: solo para regenerar los documentos y las capturas (no hace falta para la app ni el pipeline)
+# Además se necesitan pandoc y LibreOffice instalados en el sistema.
+python-docx>=1.1      # scripts/generar_documentos.py: formato de los .docx
+pypdf>=4.0            # scripts/generar_documentos.py: números de página del índice
+playwright>=1.45      # scripts/capturas.py (luego: python -m playwright install chromium)
+pyarrow>=15.0         # scripts/desconocidos_externos.py: leer el parquet de Caltech-256

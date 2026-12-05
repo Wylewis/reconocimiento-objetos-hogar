@@ -1,0 +1,79 @@
+{
+  "tipo": "clasificador",
+  "backbone": "mobilenetv3_large_100",
+  "tam": 224,
+  "recorte": 0.875,
+  "media": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "clases": [
+    "Airpods",
+    "Cereal",
+    "Llave",
+    "Taza",
+    "Zapatilla"
+  ],
+  "umbrales": {
+    "softmax": 0.9849735498428345
+  },
+  "calibracion": {
+    "softmax": {
+      "criterio": "máximo J = (conocidos ok + desconocidos rechazados)/2 en validación",
+      "tasa_conocidos_ok": 0.8087431693989071,
+      "tasa_desconocidos_rechazados": 0.8898305084745762,
+      "J": 0.8492868389367416
+    }
+  },
+  "entrenamiento": {
+    "hiperparametros": {
+      "backbone": "mobilenetv3_large_100",
+      "epocas": 20,
+      "epocas_congelado": 4,
+      "batch": 32,
+      "pasos_minimos_por_epoca": 20,
+      "lr_cabeza": 0.001,
+      "lr_backbone": 0.0001,
+      "weight_decay": 0.0001,
+      "paciencia": 6,
+      "volteo_horizontal": false
+    },
+    "mejor_epoca": 10,
+    "epocas_corridas": 16,
+    "parametros": 4208437,
+    "fotos_train": 295,
+    "fotos_val": 183,
+    "pasadas_por_epoca": 3
+  },
+  "segundos": 54.7,
+  "onnx_preferido": "fp32",
+  "exportacion": {
+    "fp32_vs_torch_dif_max": 1.710653305053711e-05,
+    "fp32_vs_torch_acuerdo": 1.0,
+    "int8_vs_fp32_acuerdo_decision": 0.2059800664451827,
+    "latencia_cpu": {
+      "PyTorch CPU": {
+        "mediana_ms": 64.91062551504001,
+        "p95_ms": 65.77126878837589
+      },
+      "ONNX FP32": {
+        "mediana_ms": 3.622791002271697,
+        "p95_ms": 3.9748643321217965
+      },
+      "ONNX INT8": {
+        "mediana_ms": 10.466478997841477,
+        "p95_ms": 10.820301799685694
+      }
+    },
+    "tamano_mb": {
+      "MobileNetV3 FP32": 17.1,
+      "MobileNetV3 INT8": 4.4
+    }
+  }
+}

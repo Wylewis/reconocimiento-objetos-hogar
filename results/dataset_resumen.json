@@ -1,0 +1,23 @@
+{
+  "clases": [
+    "Airpods",
+    "Cereal",
+    "Llave",
+    "Taza",
+    "Zapatilla"
+  ],
+  "dispositivos": {
+    "iPhone 14 Pro": 648,
+    "desconocido": 226
+  },
+  "avisos": [
+    "Sin desconocidos propios en _desconocidos/: se usan 226 externos (Caltech-256). Sumar fotos propias de objetos ajenos mejora la calibración del umbral.",
+    "FICHAS: 'Airpods' todavía tiene campos sin completar.",
+    "FICHAS: 'Cereal' todavía tiene campos sin completar.",
+    "FICHAS: 'Llave' todavía tiene campos sin completar.",
+    "FICHAS: 'Taza' todavía tiene campos sin completar.",
+    "FICHAS: 'Zapatilla' todavía tiene campos sin completar."
+  ],
+  "errores": [],
+  "total_fotos": 874
+}

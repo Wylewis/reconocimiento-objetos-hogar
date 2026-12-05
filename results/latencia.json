@@ -1,0 +1,16 @@
+{
+  "latencia_mediana_ms": {
+    "DINOv2\nPyTorch CPU": 16.21666649589315,
+    "DINOv2\nONNX FP32": 12.996750010643154,
+    "DINOv2\nONNX INT8": 13.416249508736655,
+    "MobileNetV3\nPyTorch CPU": 64.91062551504001,
+    "MobileNetV3\nONNX FP32": 3.622791002271697,
+    "MobileNetV3\nONNX INT8": 10.466478997841477
+  },
+  "tamano_mb": {
+    "DINOv2 FP32": 87.7,
+    "DINOv2 INT8": 22.5,
+    "MobileNetV3 FP32": 17.1,
+    "MobileNetV3 INT8": 4.4
+  }
+}

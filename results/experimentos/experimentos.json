@@ -1,0 +1,322 @@
+{
+  "comparacion_extractores": [
+    {
+      "extractor": "DINOv2 ViT-S/14",
+      "timm": "vit_small_patch14_dinov2.lvd142m",
+      "preentrenamiento": "autosupervisado (LVD-142M)",
+      "metodo": "kNN (k=3)",
+      "parametros_M": 21.6,
+      "dim": 384,
+      "ms_por_foto": 2.48,
+      "umbral": 0.6251915693283081,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 0.9882352941176471,
+      "rechazo_desconocidos": 0.9444444444444444,
+      "auroc": 0.9854575163398692,
+      "J_prueba": 0.9663398692810458
+    },
+    {
+      "extractor": "ViT-S/16 supervisado",
+      "timm": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+      "preentrenamiento": "supervisado (ImageNet-21k → 1k)",
+      "metodo": "kNN (k=3)",
+      "parametros_M": 21.7,
+      "dim": 384,
+      "ms_por_foto": 1.78,
+      "umbral": 0.5114790201187134,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 1.0,
+      "rechazo_desconocidos": 0.8611111111111112,
+      "auroc": 0.9829520697167756,
+      "J_prueba": 0.9305555555555556
+    },
+    {
+      "extractor": "MobileNetV3-L",
+      "timm": "mobilenetv3_large_100",
+      "preentrenamiento": "supervisado (ImageNet-1k)",
+      "metodo": "kNN (k=3)",
+      "parametros_M": 4.2,
+      "dim": 1280,
+      "ms_por_foto": 0.65,
+      "umbral": 0.32348960638046265,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 1.0,
+      "rechazo_desconocidos": 0.8888888888888888,
+      "auroc": 0.9912309368191721,
+      "J_prueba": 0.9444444444444444
+    },
+    {
+      "extractor": "ResNet-50",
+      "timm": "resnet50.a1_in1k",
+      "preentrenamiento": "supervisado (ImageNet-1k)",
+      "metodo": "kNN (k=3)",
+      "parametros_M": 23.5,
+      "dim": 2048,
+      "ms_por_foto": 2.59,
+      "umbral": 0.5293733477592468,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 1.0,
+      "rechazo_desconocidos": 0.8333333333333334,
+      "auroc": 0.9724400871459695,
+      "J_prueba": 0.9166666666666667
+    },
+    {
+      "extractor": "DINOv2 ViT-S/14",
+      "timm": "vit_small_patch14_dinov2.lvd142m",
+      "preentrenamiento": "autosupervisado (LVD-142M)",
+      "metodo": "regresión logística (softmax)",
+      "umbral": 0.8641376495361328,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 1.0,
+      "rechazo_desconocidos": 0.8796296296296297,
+      "auroc": 0.9765795206971677,
+      "J_prueba": 0.9398148148148149
+    }
+  ],
+  "ablacion_puntaje": [
+    {
+      "metodo": "kNN k=1",
+      "umbral": 0.6111100912094116,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 1.0,
+      "rechazo_desconocidos": 0.9351851851851852,
+      "auroc": 0.9879084967320261,
+      "J_prueba": 0.9675925925925926
+    },
+    {
+      "metodo": "kNN k=3",
+      "umbral": 0.6251915693283081,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 0.9882352941176471,
+      "rechazo_desconocidos": 0.9444444444444444,
+      "auroc": 0.9854575163398692,
+      "J_prueba": 0.9663398692810458
+    },
+    {
+      "metodo": "kNN k=5",
+      "umbral": 0.6277953386306763,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 0.9882352941176471,
+      "rechazo_desconocidos": 0.9444444444444444,
+      "auroc": 0.9833877995642701,
+      "J_prueba": 0.9663398692810458
+    },
+    {
+      "metodo": "kNN k=10",
+      "umbral": 0.6024378538131714,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 0.9823529411764705,
+      "rechazo_desconocidos": 0.9444444444444444,
+      "auroc": 0.9814270152505447,
+      "J_prueba": 0.9633986928104574
+    },
+    {
+      "metodo": "prototipo (media por clase)",
+      "umbral": 0.584522008895874,
+      "exactitud_cerrada": 1.0,
+      "exactitud_sistema": 0.9529411764705882,
+      "rechazo_desconocidos": 0.9351851851851852,
+      "auroc": 0.9844226579520696,
+      "J_prueba": 0.9440631808278868
+    }
+  ],
+  "curva_aprendizaje": {
+    "DINOv2 ViT-S/14": [
+      {
+        "fotos_por_producto": 1,
+        "etiqueta": "1",
+        "exactitud_cerrada": 0.9929411764705882,
+        "exactitud_cerrada_std": 0.021176470588235283,
+        "exactitud_sistema": 0.9617647058823529,
+        "exactitud_sistema_std": 0.07069844337885928,
+        "rechazo_desconocidos": 0.8555555555555555,
+        "rechazo_desconocidos_std": 0.05512176320791563,
+        "auroc": 0.9568790849673203,
+        "auroc_std": 0.01441002007531287
+      },
+      {
+        "fotos_por_producto": 2,
+        "etiqueta": "2",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9552941176470588,
+        "exactitud_sistema_std": 0.05449992857364927,
+        "rechazo_desconocidos": 0.9046296296296298,
+        "rechazo_desconocidos_std": 0.0315494908100015,
+        "auroc": 0.9675762527233115,
+        "auroc_std": 0.016391531437467
+      },
+      {
+        "fotos_por_producto": 3,
+        "etiqueta": "3",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9858823529411765,
+        "exactitud_sistema_std": 0.021565062093909862,
+        "rechazo_desconocidos": 0.8916666666666668,
+        "rechazo_desconocidos_std": 0.026851851851851866,
+        "auroc": 0.97099128540305,
+        "auroc_std": 0.008931538556881747
+      },
+      {
+        "fotos_por_producto": 5,
+        "etiqueta": "5",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9911764705882353,
+        "exactitud_sistema_std": 0.013218944149555448,
+        "rechazo_desconocidos": 0.875925925925926,
+        "rechazo_desconocidos_std": 0.030485328950285787,
+        "auroc": 0.9716503267973856,
+        "auroc_std": 0.008732730656723284
+      },
+      {
+        "fotos_por_producto": 10,
+        "etiqueta": "10",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9888235294117648,
+        "exactitud_sistema_std": 0.014985575532772953,
+        "rechazo_desconocidos": 0.8953703703703704,
+        "rechazo_desconocidos_std": 0.03863452971300937,
+        "auroc": 0.976525054466231,
+        "auroc_std": 0.003883789825769281
+      },
+      {
+        "fotos_por_producto": 20,
+        "etiqueta": "20",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9717647058823529,
+        "exactitud_sistema_std": 0.02534195203357415,
+        "rechazo_desconocidos": 0.9351851851851851,
+        "rechazo_desconocidos_std": 0.024845199749997642,
+        "auroc": 0.9810021786492376,
+        "auroc_std": 0.002132796346189203
+      },
+      {
+        "fotos_por_producto": 40,
+        "etiqueta": "40",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9894117647058824,
+        "exactitud_sistema_std": 0.0063354880083935465,
+        "rechazo_desconocidos": 0.9425925925925925,
+        "rechazo_desconocidos_std": 0.003703703703703676,
+        "auroc": 0.9847712418300654,
+        "auroc_std": 0.0010573184745139483
+      },
+      {
+        "fotos_por_producto": 47,
+        "etiqueta": "todas",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9882352941176471,
+        "exactitud_sistema_std": 0.0,
+        "rechazo_desconocidos": 0.9444444444444444,
+        "rechazo_desconocidos_std": 0.0,
+        "auroc": 0.9854575163398692,
+        "auroc_std": 0.0
+      }
+    ],
+    "MobileNetV3-L": [
+      {
+        "fotos_por_producto": 1,
+        "etiqueta": "1",
+        "exactitud_cerrada": 0.9676470588235293,
+        "exactitud_cerrada_std": 0.032459716850168005,
+        "exactitud_sistema": 0.884705882352941,
+        "exactitud_sistema_std": 0.08435384362467459,
+        "rechazo_desconocidos": 0.8935185185185185,
+        "rechazo_desconocidos_std": 0.03615856331438265,
+        "auroc": 0.9550816993464053,
+        "auroc_std": 0.025001282118812466
+      },
+      {
+        "fotos_por_producto": 2,
+        "etiqueta": "2",
+        "exactitud_cerrada": 0.9764705882352942,
+        "exactitud_cerrada_std": 0.0246778552510624,
+        "exactitud_sistema": 0.9223529411764707,
+        "exactitud_sistema_std": 0.0772270279165944,
+        "rechazo_desconocidos": 0.9185185185185185,
+        "rechazo_desconocidos_std": 0.02771598064276993,
+        "auroc": 0.9752723311546841,
+        "auroc_std": 0.013017634295245726
+      },
+      {
+        "fotos_por_producto": 3,
+        "etiqueta": "3",
+        "exactitud_cerrada": 0.9852941176470589,
+        "exactitud_cerrada_std": 0.029086436035473222,
+        "exactitud_sistema": 0.9735294117647058,
+        "exactitud_sistema_std": 0.030023059188646693,
+        "rechazo_desconocidos": 0.9166666666666667,
+        "rechazo_desconocidos_std": 0.02585970378475729,
+        "auroc": 0.9827995642701526,
+        "auroc_std": 0.007476838832913531
+      },
+      {
+        "fotos_por_producto": 5,
+        "etiqueta": "5",
+        "exactitud_cerrada": 0.9994117647058823,
+        "exactitud_cerrada_std": 0.0017647058823529347,
+        "exactitud_sistema": 0.9841176470588235,
+        "exactitud_sistema_std": 0.018044543117856436,
+        "rechazo_desconocidos": 0.888888888888889,
+        "rechazo_desconocidos_std": 0.023055369625905053,
+        "auroc": 0.9796459694989107,
+        "auroc_std": 0.005596523834014
+      },
+      {
+        "fotos_por_producto": 10,
+        "etiqueta": "10",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 0.9994117647058823,
+        "exactitud_sistema_std": 0.0017647058823529347,
+        "rechazo_desconocidos": 0.8842592592592592,
+        "rechazo_desconocidos_std": 0.027545323667858373,
+        "auroc": 0.9866503267973856,
+        "auroc_std": 0.0031693028815916427
+      },
+      {
+        "fotos_por_producto": 20,
+        "etiqueta": "20",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 1.0,
+        "exactitud_sistema_std": 0.0,
+        "rechazo_desconocidos": 0.8842592592592592,
+        "rechazo_desconocidos_std": 0.0299319071763789,
+        "auroc": 0.9880773420479303,
+        "auroc_std": 0.0018296843804086146
+      },
+      {
+        "fotos_por_producto": 40,
+        "etiqueta": "40",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 1.0,
+        "exactitud_sistema_std": 0.0,
+        "rechazo_desconocidos": 0.887962962962963,
+        "rechazo_desconocidos_std": 0.021296296296296296,
+        "auroc": 0.9903213507625273,
+        "auroc_std": 0.0015198030500649807
+      },
+      {
+        "fotos_por_producto": 47,
+        "etiqueta": "todas",
+        "exactitud_cerrada": 1.0,
+        "exactitud_cerrada_std": 0.0,
+        "exactitud_sistema": 1.0,
+        "exactitud_sistema_std": 0.0,
+        "rechazo_desconocidos": 0.8888888888888888,
+        "rechazo_desconocidos_std": 0.0,
+        "auroc": 0.9912309368191721,
+        "auroc_std": 0.0
+      }
+    ]
+  },
+  "repeticiones_curva": 10
+}

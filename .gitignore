@@ -1,0 +1,27 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Dataset propio (se comparte aparte; muchas fotos pesan cientos de MB)
+data/fotos/**/*.jpg
+data/fotos/**/*.jpeg
+data/fotos/**/*.png
+data/fotos/**/*.heic
+data/fotos/**/*.HEIC
+data/fotos/**/*.JPG
+data/fotos/**/*.webp
+data/condiciones/
+
+# Certificados autofirmados locales
+certs/
+
+# Artefactos temporales de ONNX
+models/**/modelo_pre.onnx
+
+# Descargas temporales de Caltech-256 (se regeneran con scripts/desconocidos_externos.py)
+data/*.parquet
+
+# Archivos temporales de Office
+~$*

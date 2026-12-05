@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Escáner de productos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div>
+      <h1>Escáner de productos</h1>
+      <p id="entorno" class="sub">Cargando…</p>
+    </div>
+    <div class="botones-barra">
+      <button id="btn-voz" class="icono" type="button" aria-pressed="false"
+              aria-label="Leer el resultado en voz alta automáticamente" title="Lectura automática en voz alta">🔈</button>
+      <button id="btn-productos" class="icono" type="button" aria-label="Ver productos reconocibles">?</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Cámara -->
+    <section id="vista-camara" class="vista">
+      <div class="visor" id="visor">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="guia" class="guia" hidden></div>
+        <div id="sin-camara" class="sin-camara" hidden>
+          <p class="grande">📷</p>
+          <p id="sin-camara-texto">Tocá el botón para abrir la cámara del dispositivo.</p>
+        </div>
+      </div>
+      <p class="ayuda">Centrá el objeto dentro del recuadro, con buena luz.</p>
+      <div class="acciones">
+        <label class="boton secundario" for="subir">Subir imagen</label>
+        <button id="btn-capturar" class="disparador" type="button" aria-label="Tomar foto"></button>
+        <label id="btn-abrir-camara" class="boton primario" for="camara-nativa" hidden>📷 Abrir cámara</label>
+        <span id="espaciador" class="espaciador"></span>
+      </div>
+      <input id="subir" type="file" accept="image/*" hidden>
+      <input id="camara-nativa" type="file" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <!-- 2. Procesando -->
+    <section id="vista-procesando" class="vista" hidden>
+      <div class="tarjeta centrada">
+        <img id="previa-procesando" class="foto" alt="Foto tomada">
+        <div class="cargando"><span class="spinner"></span> Reconociendo…</div>
+      </div>
+    </section>
+
+    <!-- 3. Resultado -->
+    <section id="vista-resultado" class="vista" hidden>
+      <div class="tarjeta" id="tarjeta-resultado" aria-live="polite">
+        <div class="encabezado-resultado">
+          <img id="previa" class="miniatura" alt="Foto analizada">
+          <div>
+            <span id="estado" class="insignia"></span>
+            <h2 id="titulo"></h2>
+          </div>
+        </div>
+
+        <div class="confianza">
+          <div class="fila"><span>Confianza</span><strong id="conf-valor"></strong></div>
+          <div class="barra-conf"><div id="conf-relleno"></div><div id="conf-umbral" class="marca"></div></div>
+          <div class="fila chico"><span id="conf-texto"></span></div>
+        </div>
+
+        <dl id="ficha" class="ficha"></dl>
+        <p id="consejo" class="consejo" hidden></p>
+        <button id="btn-escuchar" class="boton secundario escuchar" type="button" hidden>🔊 Escuchar</button>
+
+        <details class="detalle">
+          <summary>Detalle técnico</summary>
+          <ol id="ranking"></ol>
+          <p id="latencia" class="chico"></p>
+          <p id="modelo" class="chico"></p>
+        </details>
+      </div>
+      <button id="btn-otro" class="boton primario ancho" type="button">Escanear otro producto</button>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <dialog id="dialogo-productos">
+    <h3>Productos que reconoce la app</h3>
+    <ul id="lista-productos"></ul>
+    <form method="dialog"><button class="boton secundario ancho">Cerrar</button></form>
+  </dialog>
+
+  <canvas id="lienzo" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,672 @@
+{
+  "clases": [
+    "Airpods",
+    "Cereal",
+    "Llave",
+    "Taza",
+    "Zapatilla"
+  ],
+  "nombres": [
+    "Auriculares Apple AirPods Max",
+    "Cereal Kellogg's Zucaritas (Family Pack)",
+    "Llave del auto con control remoto",
+    "Taza de cerámica con asa color caramelo",
+    "Zapatilla On Cloud negra"
+  ],
+  "modelo_app": "DINOv2 + kNN",
+  "resultados": {
+    "DINOv2 + kNN": {
+      "n_conocidos": 170,
+      "n_desconocidos": 108,
+      "umbral": 0.6251915693283081,
+      "exactitud_cerrada": 1.0,
+      "f1_macro_cerrada": 1.0,
+      "exactitud_sistema_conocidos": 0.9882352941176471,
+      "falso_rechazo": 0.011764705882352941,
+      "error_aceptado": 0.0,
+      "rechazo_desconocidos": 0.9444444444444444,
+      "exactitud_sistema_global": 0.9712230215827338,
+      "f1_macro_sistema": 0.9705197177557322,
+      "cm_cerrada": [
+        [
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "cm_sistema": [
+        [
+          25,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          3,
+          102
+        ]
+      ],
+      "por_clase": [
+        {
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259,
+          "soporte": 27
+        },
+        {
+          "precision": 0.9791666666666666,
+          "recall": 1.0,
+          "f1": 0.9894736842105263,
+          "soporte": 47
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 30
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 40
+        },
+        {
+          "precision": 0.896551724137931,
+          "recall": 1.0,
+          "f1": 0.9454545454545454,
+          "soporte": 26
+        }
+      ],
+      "modelo": "vit_small_patch14_dinov2.lvd142m + similitud coseno (knn)",
+      "backend": "onnx fp32",
+      "latencia_ms": 12.996750010643154,
+      "auroc_desconocidos": 0.9854575163398692,
+      "rechazo_por_origen": {
+        "externo cotidiano": {
+          "n": 69,
+          "rechazo": 1.0
+        },
+        "externo difícil": {
+          "n": 39,
+          "rechazo": 0.8461538461538461
+        }
+      },
+      "n_errores": 8,
+      "desconocidos_aceptados": [
+        {
+          "archivo": "auriculares_05.jpg",
+          "categoria": "dificil_auriculares",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.687
+        },
+        {
+          "archivo": "auriculares_09.jpg",
+          "categoria": "dificil_auriculares",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.764
+        },
+        {
+          "archivo": "caja_cereal_06.jpg",
+          "categoria": "dificil_caja_cereal",
+          "predicho": "Cereal Kellogg's Zucaritas (Family Pack)",
+          "confianza": 0.716
+        },
+        {
+          "archivo": "zapatilla_06.jpg",
+          "categoria": "dificil_zapatilla",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.747
+        },
+        {
+          "archivo": "zapatilla_08.jpg",
+          "categoria": "dificil_zapatilla",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.703
+        },
+        {
+          "archivo": "zapatilla_tenis_04.jpg",
+          "categoria": "dificil_zapatilla_tenis",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.664
+        }
+      ]
+    },
+    "DINOv2 + prototipo": {
+      "n_conocidos": 170,
+      "n_desconocidos": 108,
+      "umbral": 0.584522008895874,
+      "exactitud_cerrada": 1.0,
+      "f1_macro_cerrada": 1.0,
+      "exactitud_sistema_conocidos": 0.9529411764705882,
+      "falso_rechazo": 0.047058823529411764,
+      "error_aceptado": 0.0,
+      "rechazo_desconocidos": 0.9351851851851852,
+      "exactitud_sistema_global": 0.9460431654676259,
+      "f1_macro_sistema": 0.9489609222772777,
+      "cm_cerrada": [
+        [
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "cm_sistema": [
+        [
+          25,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          34,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          4,
+          101
+        ]
+      ],
+      "por_clase": [
+        {
+          "precision": 0.9259259259259259,
+          "recall": 0.9259259259259259,
+          "f1": 0.9259259259259259,
+          "soporte": 27
+        },
+        {
+          "precision": 0.9791666666666666,
+          "recall": 1.0,
+          "f1": 0.9894736842105263,
+          "soporte": 47
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 30
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.918918918918919,
+          "soporte": 40
+        },
+        {
+          "precision": 0.8666666666666667,
+          "recall": 1.0,
+          "f1": 0.9285714285714286,
+          "soporte": 26
+        }
+      ],
+      "modelo": "vit_small_patch14_dinov2.lvd142m + similitud coseno (prototipo)",
+      "backend": "onnx fp32",
+      "latencia_ms": 12.996750010643154,
+      "auroc_desconocidos": 0.9844226579520696,
+      "rechazo_por_origen": {
+        "externo cotidiano": {
+          "n": 69,
+          "rechazo": 1.0
+        },
+        "externo difícil": {
+          "n": 39,
+          "rechazo": 0.8205128205128205
+        }
+      }
+    },
+    "MobileNetV3 fine-tuning": {
+      "n_conocidos": 170,
+      "n_desconocidos": 108,
+      "umbral": 0.9849735498428345,
+      "exactitud_cerrada": 0.9294117647058824,
+      "f1_macro_cerrada": 0.9283422459893048,
+      "exactitud_sistema_conocidos": 0.8411764705882353,
+      "falso_rechazo": 0.15294117647058825,
+      "error_aceptado": 0.0058823529411764705,
+      "rechazo_desconocidos": 0.8425925925925926,
+      "exactitud_sistema_global": 0.841726618705036,
+      "f1_macro_sistema": 0.8400639928674734,
+      "cm_cerrada": [
+        [
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          28,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "cm_sistema": [
+        [
+          23,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          47,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          17,
+          0,
+          22
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26,
+          0
+        ],
+        [
+          5,
+          2,
+          2,
+          0,
+          8,
+          91
+        ]
+      ],
+      "por_clase": [
+        {
+          "precision": 0.7931034482758621,
+          "recall": 0.8518518518518519,
+          "f1": 0.8214285714285714,
+          "soporte": 27
+        },
+        {
+          "precision": 0.9591836734693877,
+          "recall": 1.0,
+          "f1": 0.9791666666666666,
+          "soporte": 47
+        },
+        {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "soporte": 30
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.425,
+          "f1": 0.5964912280701754,
+          "soporte": 40
+        },
+        {
+          "precision": 0.7647058823529411,
+          "recall": 1.0,
+          "f1": 0.8666666666666667,
+          "soporte": 26
+        }
+      ],
+      "modelo": "mobilenetv3_large_100 (fine-tuning, softmax)",
+      "backend": "onnx fp32",
+      "latencia_ms": 3.622791002271697,
+      "auroc_desconocidos": 0.9272331154684095,
+      "rechazo_por_origen": {
+        "externo cotidiano": {
+          "n": 69,
+          "rechazo": 0.8405797101449275
+        },
+        "externo difícil": {
+          "n": 39,
+          "rechazo": 0.8461538461538461
+        }
+      },
+      "n_errores": 44,
+      "desconocidos_aceptados": [
+        {
+          "archivo": "anteojos_02.jpg",
+          "categoria": "cotidiano_anteojos",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.998
+        },
+        {
+          "archivo": "botella_06.jpg",
+          "categoria": "cotidiano_botella",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.999
+        },
+        {
+          "archivo": "botella_10.jpg",
+          "categoria": "cotidiano_botella",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.997
+        },
+        {
+          "archivo": "cuchara_04.jpg",
+          "categoria": "cotidiano_cuchara",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.986
+        },
+        {
+          "archivo": "cuchara_08.jpg",
+          "categoria": "cotidiano_cuchara",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.989
+        },
+        {
+          "archivo": "lamparita_04.jpg",
+          "categoria": "cotidiano_lamparita",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.999
+        },
+        {
+          "archivo": "linterna_06.jpg",
+          "categoria": "cotidiano_linterna",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.99
+        },
+        {
+          "archivo": "medias_06.jpg",
+          "categoria": "cotidiano_medias",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 1.0
+        },
+        {
+          "archivo": "reloj_10.jpg",
+          "categoria": "cotidiano_reloj",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.996
+        },
+        {
+          "archivo": "teclado_02.jpg",
+          "categoria": "cotidiano_teclado",
+          "predicho": "Cereal Kellogg's Zucaritas (Family Pack)",
+          "confianza": 0.993
+        },
+        {
+          "archivo": "teclado_04.jpg",
+          "categoria": "cotidiano_teclado",
+          "predicho": "Llave del auto con control remoto",
+          "confianza": 0.986
+        },
+        {
+          "archivo": "auriculares_03.jpg",
+          "categoria": "dificil_auriculares",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.996
+        },
+        {
+          "archivo": "navaja_08.jpg",
+          "categoria": "dificil_navaja",
+          "predicho": "Llave del auto con control remoto",
+          "confianza": 0.993
+        },
+        {
+          "archivo": "taza_08.jpg",
+          "categoria": "dificil_taza",
+          "predicho": "Cereal Kellogg's Zucaritas (Family Pack)",
+          "confianza": 0.998
+        },
+        {
+          "archivo": "tetera_02.jpg",
+          "categoria": "dificil_tetera",
+          "predicho": "Auriculares Apple AirPods Max",
+          "confianza": 0.999
+        },
+        {
+          "archivo": "zapatilla_06.jpg",
+          "categoria": "dificil_zapatilla",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.998
+        },
+        {
+          "archivo": "zapatilla_tenis_06.jpg",
+          "categoria": "dificil_zapatilla_tenis",
+          "predicho": "Zapatilla On Cloud negra",
+          "confianza": 0.999
+        }
+      ]
+    }
+  },
+  "robustez": {
+    "DINOv2 + kNN": {
+      "original": 0.9882352941176471,
+      "poca luz": 0.9647058823529412,
+      "sobreexposición": 0.9941176470588236,
+      "desenfoque": 0.8705882352941177,
+      "oclusión 25 %": 0.18823529411764706,
+      "rotación 30°": 0.9470588235294117,
+      "ruido": 0.8352941176470589,
+      "baja resolución": 0.5882352941176471
+    },
+    "MobileNetV3 fine-tuning": {
+      "original": 0.8411764705882353,
+      "poca luz": 0.788235294117647,
+      "sobreexposición": 0.7411764705882353,
+      "desenfoque": 0.7,
+      "oclusión 25 %": 0.4647058823529412,
+      "rotación 30°": 0.8470588235294118,
+      "ruido": 0.25882352941176473,
+      "baja resolución": 0.611764705882353
+    }
+  },
+  "robustez_aceptado_mal": {
+    "DINOv2 + kNN": {
+      "original": 0.0,
+      "poca luz": 0.0,
+      "sobreexposición": 0.0,
+      "desenfoque": 0.0,
+      "oclusión 25 %": 0.0,
+      "rotación 30°": 0.0,
+      "ruido": 0.0,
+      "baja resolución": 0.0
+    },
+    "MobileNetV3 fine-tuning": {
+      "original": 0.0058823529411764705,
+      "poca luz": 0.0,
+      "sobreexposición": 0.0058823529411764705,
+      "desenfoque": 0.0,
+      "oclusión 25 %": 0.023529411764705882,
+      "rotación 30°": 0.0,
+      "ruido": 0.0,
+      "baja resolución": 0.0
+    }
+  },
+  "fondo_sin_producto": {
+    "DINOv2 + kNN": {
+      "n": 680,
+      "rechazo": 0.9955882352941177
+    },
+    "MobileNetV3 fine-tuning": {
+      "n": 680,
+      "rechazo": 0.961764705882353
+    }
+  },
+  "condiciones_reales": {},
+  "latencia": {
+    "latencia_mediana_ms": {
+      "DINOv2\nPyTorch CPU": 16.21666649589315,
+      "DINOv2\nONNX FP32": 12.996750010643154,
+      "DINOv2\nONNX INT8": 13.416249508736655,
+      "MobileNetV3\nPyTorch CPU": 64.91062551504001,
+      "MobileNetV3\nONNX FP32": 3.622791002271697,
+      "MobileNetV3\nONNX INT8": 10.466478997841477
+    },
+    "tamano_mb": {
+      "DINOv2 FP32": 87.7,
+      "DINOv2 INT8": 22.5,
+      "MobileNetV3 FP32": 17.1,
+      "MobileNetV3 INT8": 4.4
+    }
+  }
+}

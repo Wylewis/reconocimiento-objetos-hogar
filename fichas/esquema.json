@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Base de fichas de productos",
+  "description": "Estructura de fichas/productos.json. Cada 'id' debe coincidir con el nombre de la carpeta data/fotos/<id>/.",
+  "type": "object",
+  "required": ["entorno", "productos"],
+  "properties": {
+    "entorno": { "type": "string", "description": "Nombre del entorno que se muestra en la app" },
+    "descripcion_entorno": { "type": "string" },
+    "productos": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "campos"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_]+$", "description": "Identificador = nombre de la carpeta de fotos (etiqueta de clase)" },
+          "nombre": { "type": "string", "description": "Nombre visible en la app" },
+          "campos": {
+            "type": "object",
+            "minProperties": 3,
+            "description": "Campos de la ficha (R4: al menos 3). Clave = título del campo, valor = texto. Se muestran en este orden.",
+            "additionalProperties": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

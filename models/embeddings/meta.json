@@ -1,0 +1,70 @@
+{
+  "tipo": "embeddings",
+  "backbone": "vit_small_patch14_dinov2.lvd142m",
+  "tam": 224,
+  "recorte": 0.875,
+  "media": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "clases": [
+    "Airpods",
+    "Cereal",
+    "Llave",
+    "Taza",
+    "Zapatilla"
+  ],
+  "metodo": "knn",
+  "k": 3,
+  "dim": 384,
+  "fotos_galeria": 295,
+  "umbrales": {
+    "knn": 0.6251915693283081,
+    "prototipo": 0.584522008895874
+  },
+  "calibracion": {
+    "knn": {
+      "criterio": "máximo J = (conocidos ok + desconocidos rechazados)/2 en validación",
+      "tasa_conocidos_ok": 0.9398907103825137,
+      "tasa_desconocidos_rechazados": 0.940677966101695,
+      "J": 0.9402843382421043
+    },
+    "prototipo": {
+      "criterio": "máximo J = (conocidos ok + desconocidos rechazados)/2 en validación",
+      "tasa_conocidos_ok": 0.912568306010929,
+      "tasa_desconocidos_rechazados": 0.9491525423728814,
+      "J": 0.9308604241919052
+    }
+  },
+  "segundos": 3.1,
+  "onnx_preferido": "fp32",
+  "exportacion": {
+    "fp32_vs_torch_dif_max": 2.652406692504883e-06,
+    "fp32_vs_torch_acuerdo": 1.0,
+    "int8_vs_fp32_acuerdo_decision": 0.9833887043189369,
+    "latencia_cpu": {
+      "PyTorch CPU": {
+        "mediana_ms": 16.21666649589315,
+        "p95_ms": 17.925643763737753
+      },
+      "ONNX FP32": {
+        "mediana_ms": 12.996750010643154,
+        "p95_ms": 13.745893441955559
+      },
+      "ONNX INT8": {
+        "mediana_ms": 13.416249508736655,
+        "p95_ms": 13.92370003159158
+      }
+    },
+    "tamano_mb": {
+      "DINOv2 FP32": 87.7,
+      "DINOv2 INT8": 22.5
+    }
+  }
+}

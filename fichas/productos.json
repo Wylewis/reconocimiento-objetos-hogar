@@ -1,0 +1,56 @@
+{
+  "entorno": "Objetos cotidianos de casa",
+  "descripcion_entorno": "Asistente para identificar objetos personales del hogar con una foto. Pensado para personas con baja visión o adultos mayores: la app dice qué objeto es, sus características, dónde se guarda y cómo cuidarlo, y puede leerlo en voz alta.",
+  "productos": [
+    {
+      "id": "Airpods",
+      "nombre": "Auriculares Apple AirPods Max",
+      "campos": {
+        "Descripción": "Auriculares inalámbricos over-ear de Apple, color gris plateado, con cancelación activa de ruido y modo ambiente.",
+        "Especificaciones": "Bluetooth, chip H1 y audio espacial. Hasta 20 h de batería con la cancelación de ruido activada. Peso aproximado: 385 g.",
+        "Ubicación habitual": "Escritorio del dormitorio, dentro de su estuche Smart Case.",
+        "Cuidado y mantenimiento": "Limpiar con un paño suave y seco, sin mojar las almohadillas. Guardarlos en su estuche para que entren en modo de bajo consumo."
+      }
+    },
+    {
+      "id": "Cereal",
+      "nombre": "Cereal Kellogg's Zucaritas (Family Pack)",
+      "campos": {
+        "Descripción": "Hojuelas de maíz azucaradas con vitaminas y minerales, en caja azul de tamaño familiar (Family Pack).",
+        "Información nutricional": "Contenido neto: 260 g, aproximadamente 9 porciones por envase (unos 29 g por porción). Con vitaminas B y D. Producto con azúcar agregada: la tabla completa está en el lateral de la caja.",
+        "Ubicación habitual": "Alacena de la cocina.",
+        "Conservación": "Después de abrir, cerrar bien la bolsa interna y guardar en un lugar fresco y seco. Consumir antes de la fecha impresa en la caja."
+      }
+    },
+    {
+      "id": "Llave",
+      "nombre": "Llave del auto con control remoto",
+      "campos": {
+        "Descripción": "Llave inteligente del auto (control remoto negro con bordes plateados) y dos llaves metálicas en el mismo llavero.",
+        "Especificaciones": "Control de 5 botones: bloquear, desbloquear, baúl, arranque remoto y alarma de pánico. Funciona con una pila de botón tipo CR2032.",
+        "Ubicación habitual": "Colgador de llaves junto a la puerta de entrada.",
+        "Cuidado y mantenimiento": "Evitar golpes y humedad. Si el control responde solo de cerca, cambiar la pila del mando."
+      }
+    },
+    {
+      "id": "Taza",
+      "nombre": "Taza de cerámica con asa color caramelo",
+      "campos": {
+        "Descripción": "Taza de cerámica color crema, con estampado de dibujos y asa recta color caramelo.",
+        "Especificaciones": "Capacidad aproximada: 300 ml. Apta para bebidas calientes. Evitar el microondas si el estampado tiene detalles metálicos.",
+        "Ubicación habitual": "Repisa de tazas de la cocina.",
+        "Cuidado y mantenimiento": "Lavar con agua y detergente. Evitar cambios bruscos de temperatura para que no se raje."
+      }
+    },
+    {
+      "id": "Zapatilla",
+      "nombre": "Zapatilla On Cloud negra",
+      "campos": {
+        "Descripción": "Zapatilla deportiva de running de la marca On (línea Cloud), negra con suela blanca y logo blanco.",
+        "Especificaciones": "Suela con amortiguación CloudTec (módulos huecos que se comprimen al pisar). Cordones elásticos de ajuste rápido. Capellada de malla respirable.",
+        "Ubicación habitual": "Zapatero de la entrada.",
+        "Cuidado y mantenimiento": "Lavar a mano con agua fría y jabón neutro; no usar lavarropas ni secadora. Secar a la sombra."
+      }
+    }
+  ]
+}
