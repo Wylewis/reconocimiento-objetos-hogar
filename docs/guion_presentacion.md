@@ -1,29 +1,25 @@
 # Guion de la presentación (máximo 15:00)
 
-Diapositivas: `docs/entrega/presentacion.pptx` (copia en PDF: `presentacion.pdf`). Cada diapositiva tiene en las **notas del orador** lo que hay que decir y su tiempo.
+Diapositivas: **10 diapositivas** en lenguaje simple, en `docs/entrega/presentacion.pptx` (y `presentacion.pdf`, por si la computadora del aula no tiene PowerPoint). Cada diapositiva tiene en las **notas del orador** su tiempo, qué decir y los datos técnicos para la defensa.
 
-> **Regla crítica:** si la exposición pasa de 15:00 se pierden los puntos de P2 a P5. La rúbrica no es del todo clara sobre si también se pierde P6, así que conviene preguntarlo al docente. El objetivo es terminar en **13:15**, con 1:45 de margen para imprevistos de la demo. Ensayar con cronómetro al menos dos veces. El reloj corre desde la primera diapositiva hasta el cierre.
+> **Regla crítica:** si la exposición pasa de 15:00 se pierden los puntos de P2 a P5. La rúbrica no es del todo clara sobre si también se pierde P6, así que conviene preguntarlo al docente. El objetivo es terminar en **12:00**, con 3:00 de margen para imprevistos de la demo, que ahora va al final. Ensayar con cronómetro al menos dos veces. El reloj corre desde la primera diapositiva hasta el cierre.
 
 ## Tiempos por diapositiva
 
 | Tiempo | Diapositiva | Criterio | Idea central (no leer la diapositiva) |
 |---|---|---|---|
 | 0:00–0:30 | 1. Portada | P2 | Qué es «¿Qué es esto?» en una frase; presentar a quien habla |
-| 0:30–1:30 | 2. Problema | P2 | Usuario con baja visión o adulto mayor; 2200 M de personas (OMS); las apps actuales reconocen «una taza», no *tu* taza |
-| 1:30–2:15 | 3. Objetivos | P2 | Seis objetivos con meta numérica; los clave son OE3 (rechazar ajenos) y OE6 (no mostrar fichas equivocadas) |
-| 2:15–3:15 | 4. Productos y dataset | P3 | 5 objetos, 648 fotos, 3 sesiones; división por sesión para evitar fuga; 226 objetos ajenos de Caltech-256 |
-| 3:15–4:30 | 5. Modelo | P3 | DINOv2 congelado, huella de 384 números, 3 vecinos más parecidos y umbral 0,625 elegido en validación |
-| 4:30–5:15 | 6. Arquitectura | P3 | Celular → FastAPI + ONNX en la PC de la casa → ficha; R1–R7; voz y vibración |
-| **5:15–9:00** | **7. Demo en vivo** | **P3** | Ver el guion de la demo abajo (3:45) |
-| 9:00–9:50 | 8. Resultados | P4 | 100 % sin umbral, 98,8 % con ficha, 94,4 % de ajenos rechazados, 13 ms; unos 15 puntos más que MobileNetV3 |
-| 9:50–10:40 | 9. Matriz de confusión | P4 | Ninguna foto propia recibió la ficha de otro objeto; errores: 2 rechazos y 6 ajenos de la misma categoría |
-| 10:40–11:20 | 10. Robustez | P4 | 0 % de fichas equivocadas en 8 condiciones; ante la duda, rechaza y pide otra foto |
-| 11:20–12:10 | 11. Errores | P4 | AirPods muy de cerca (rechazo barato) y zapatilla ajena (rasgos en la ficha y calibración en casa) |
-| 12:10–12:40 | 12. Conclusiones | P4 | Los seis objetivos se cumplieron; la dificultad real son los objetos parecidos |
-| 12:40–13:15 | 13. Limitaciones y próximos pasos | P4 | Una casa y un celular; piloto con usuarios y modelo en el celular; «¿Preguntas?» |
-| — | 14–15. Anexo | P6 | **No se presentan**: sirven para responder «¿por qué DINOv2?» y «¿cómo lo desplegaron?» |
+| 0:30–1:30 | 2. El problema | P2 | Usuario con baja visión; 2200 millones de personas (OMS); las apps actuales reconocen «una taza», no *tu* taza; nuestra idea es el objetivo general. Anticipar: «nos pusimos 6 metas medibles, que vemos al final» |
+| 1:30–2:30 | 3. Qué hace la app | P2–P3 | Los cuatro pasos: foto, comparación en la computadora de la casa, ficha en voz alta y «no reconocido»; requisitos R1–R7 |
+| 2:30–3:30 | 4. Objetos y fotos | P3 | 5 objetos, 648 fotos en 3 sesiones (enseñar, ajustar, examen) para evitar fuga; 226 objetos ajenos de Caltech-256 |
+| 3:30–4:45 | 5. Cómo reconoce | P3 | DINOv2 congelado, «huella» de 384 números, las 3 fotos más parecidas y mínimo de 62,5 % elegido con las fotos para ajustar |
+| 4:45–5:45 | 6. Resultados del examen | P4 | 168 de 170 con la ficha correcta, 0 confusiones, 102 de 108 ajenos rechazados, 0,03 s; 15 puntos más que el método clásico (MobileNetV3) |
+| 5:45–6:45 | 7. Errores y fotos difíciles | P4 | 2 rechazos de AirPods y 6 ajenos parecidos; con fotos malas, 0 fichas equivocadas: ante la duda pide otra foto |
+| 6:45–7:30 | 8. Las 6 metas | P2–P4 | Los seis objetivos específicos, cada uno con su meta numérica y su resultado: todos cumplidos |
+| 7:30–8:15 | 9. Límites y próximos pasos | P4 | Una casa y un celular, objetos casi iguales, necesita la computadora; piloto con usuarios y app dentro del celular |
+| **8:15–12:00** | **10. Demo en vivo y preguntas** | **P3** | Ver el guion de la demo abajo (3:45); cerrar con «¿Preguntas?» |
 
-Todos los integrantes tienen que hablar (P5). Una distribución posible: A presenta las diapositivas 1 a 4, B la 5, la 6 y la demo, y C de la 8 a la 13. Si el trabajo es individual, ignorar esto.
+Todos los integrantes tienen que hablar (P5). Una distribución posible: A presenta las diapositivas 1 a 4, B de la 5 a la 7, y C la 8, la 9 y la demo. Si el trabajo es individual, ignorar esto.
 
 ## Guion de la demo (nivel «Excelente» de P3)
 
@@ -50,4 +46,4 @@ Se eligieron cereal, zapatilla y taza porque en la prueba son los de más margen
 - [ ] **Plan C:** «Subir imagen» con las fotos de `demo_respaldo/` o desde la galería del celular.
 - [ ] **Nunca** reemplazar la demo por un video: queda como «En desarrollo» (50 %).
 - [ ] Llevar impreso el informe ejecutivo (`docs/entrega/informe_ejecutivo.pdf`, 5 páginas).
-- [ ] Tener a mano la guía de defensa (`docs/guia_defensa.md`) y las diapositivas del anexo.
+- [ ] Tener a mano la guía de defensa (`docs/guia_defensa.md`); los datos técnicos de cada diapositiva están en sus notas del orador.

@@ -1,6 +1,6 @@
 # Demo en vivo: guía para el día de la presentación
 
-La rúbrica (P3, nivel «Excelente») pide mostrar en vivo **al menos 3 de los 5 objetos** con fotos nuevas, la **ficha**, la **confianza**, un caso **«no reconocido»** y el **retorno** a la cámara. La demo ocupa la diapositiva 7, de 5:15 a 9:00 (3:45).
+La rúbrica (P3, nivel «Excelente») pide mostrar en vivo **al menos 3 de los 5 objetos** con fotos nuevas, la **ficha**, la **confianza**, un caso **«no reconocido»** y el **retorno** a la cámara. La demo ocupa la última diapositiva (la 10), de 8:15 a 12:00 (3:45), y después vienen las preguntas.
 
 ## El comando
 
@@ -59,7 +59,7 @@ Si sobra tiempo o lo pide el docente: la **llave** y los **AirPods** también fu
 ## Consejos para que salga bien
 
 - El objeto ocupando buena parte del recuadro, apoyado en la mesa, con buena luz y sin contraluz.
-- Los **AirPods**, no tan de cerca: es uno de los dos errores analizados en la diapositiva 11.
+- Los **AirPods**, no tan de cerca: es uno de los dos errores que muestra la diapositiva 7.
 - Como objeto ajeno, **no usar** otros auriculares, otra zapatilla ni otra caja de cereal: son los ajenos «parecidos», que a veces se aceptan (84,6 % de rechazo). Si el docente lo pide, presentarlo como la limitación conocida.
 - Si un objeto propio sale «no reconocido», no es un fallo de la demo: es la app pidiendo otra foto en lugar de equivocarse. Decirlo así y sacar otra foto más cerca o con más luz.
 

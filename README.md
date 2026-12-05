@@ -4,7 +4,7 @@ Aplicación web que, a partir de una foto tomada con la cámara del celular, **r
 
 Pensada para personas con baja visión o adultos mayores. Proyecto Integrador de Visión por Computadora.
 
-**Entregables** (en `docs/entrega/`): informe técnico (`informe_tecnico.pdf`, 28 páginas), informe ejecutivo (`informe_ejecutivo.pdf`, 5 páginas) y presentación (`presentacion.pptx`, con notas del orador). Guion de la exposición en `docs/guion_presentacion.md` y guía de defensa en `docs/guia_defensa.md`.
+**Entregables** (en `docs/entrega/`): informe técnico (`informe_tecnico.pdf`, 28 páginas), informe ejecutivo (`informe_ejecutivo.pdf`, 5 páginas) y presentación (`presentacion.pptx` y `presentacion.pdf`: 10 diapositivas en lenguaje simple, con notas del orador). Guion de la exposición en `docs/guion_presentacion.md` y guía de defensa en `docs/guia_defensa.md`.
 
 ## Resultados (prueba: sesión nunca vista + 108 objetos ajenos)
 
