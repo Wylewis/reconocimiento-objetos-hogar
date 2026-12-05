@@ -26,3 +26,4 @@ python-multipart>=0.0.9
 
 # Certificado HTTPS cuando no hay openssl (Windows)
 cryptography>=42
+qrcode>=7.4

@@ -33,6 +33,7 @@ def crear_app(cfg: dict | None = None) -> FastAPI:
         return fichas["productos"].get(pid, {}).get("nombre", pid)
 
     app = FastAPI(title="Reconocimiento visual de productos")
+    app.state.reconocedor = rec  # el modo presentación lo usa para el autotest
 
     @app.get("/api/info")
     def info():

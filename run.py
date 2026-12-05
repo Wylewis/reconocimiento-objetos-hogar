@@ -9,6 +9,7 @@
     python run.py todo           # los cinco pasos anteriores en orden
     python run.py app            # levanta la aplicación web (http://localhost:8000)
     python run.py app --https    # igual, con certificado autofirmado (cámara en vivo desde el celular)
+    python run.py presentar      # modo presentación: autotest + HTTPS + QR para el celular (ver presentar.command)
 
 Opción global: --config otra_config.yaml
 """
@@ -23,10 +24,12 @@ os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Reconocimiento visual de productos")
-    ap.add_argument("comando", choices=["verificar", "entrenar", "exportar", "evaluar", "experimentos", "todo", "app"])
+    ap.add_argument("comando", choices=["verificar", "entrenar", "exportar", "evaluar", "experimentos", "todo", "app",
+                                         "presentar"])
     ap.add_argument("--config", default=None, help="ruta a config.yaml")
     ap.add_argument("--solo", choices=["embeddings", "clasificador"], help="(entrenar) un solo modelo")
     ap.add_argument("--https", action="store_true", help="(app) servir con HTTPS autofirmado")
+    ap.add_argument("--sin-navegador", action="store_true", help="(presentar) no abrir el navegador de la compu")
     args = ap.parse_args()
 
     from src.config import cargar_config
@@ -60,6 +63,10 @@ def main() -> int:
         from app.servidor import ejecutar
 
         ejecutar(cfg, https=args.https)
+    if args.comando == "presentar":
+        from app.presentar import presentar
+
+        presentar(cfg, abrir_navegador=not args.sin_navegador)
     return 0
 
 

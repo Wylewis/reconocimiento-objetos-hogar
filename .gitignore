@@ -25,3 +25,6 @@ data/*.parquet
 
 # Archivos temporales de Office
 ~$*
+
+# Fotos de respaldo para la demo (fotos propias, se generan localmente)
+demo_respaldo/

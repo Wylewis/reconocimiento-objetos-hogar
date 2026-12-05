@@ -34,6 +34,16 @@ Pensada para personas con baja visión o adultos mayores. Proyecto Integrador de
 | R7 · Dataset propio | 648 fotos en 3 sesiones (`docs/protocolo_captura.md`); división por sesión en `src/datos.py` |
 | Accesibilidad | Lectura en voz alta (Web Speech API), vibración, `aria-live` y letra grande |
 
+## Modo presentación (un solo comando)
+
+Para la demo en vivo, un solo comando prepara todo: carga el modelo, hace un autotest, levanta el servidor HTTPS, muestra un **código QR** para abrir la app desde el celular y evita que la compu se suspenda. La primera vez instala lo necesario.
+
+```bash
+./presentar.command
+```
+
+En Windows: doble clic en `presentar.bat`. El guion de la demo, el ensayo y los planes B y C están en [docs/demo_en_vivo.md](docs/demo_en_vivo.md).
+
 ## Cómo ejecutarlo (5 minutos)
 
 Requiere **Python 3.10 a 3.13** y **Git**. Los modelos ya entrenados vienen en `models/`, así que para usar la app **no hace falta entrenar ni tener las fotos**. La instalación mínima no incluye PyTorch y ocupa unos 160 MB.
@@ -131,10 +141,11 @@ Los scripts de documentación usan dependencias opcionales: `pip install -r requ
 ## Estructura
 
 ```
-├── run.py                 # punto de entrada (verificar | entrenar | exportar | evaluar | experimentos | todo | app)
+├── run.py                 # punto de entrada (verificar | entrenar | exportar | evaluar | experimentos | todo | app | presentar)
+├── presentar.command      # modo presentación en un solo comando (macOS/Linux); presentar.bat en Windows
 ├── config.yaml            # rutas, hiperparámetros, umbral, opciones de la app
 ├── src/                   # datos, modelos, entrenamiento, umbral, evaluación, experimentos, exportación
-├── app/                   # servidor FastAPI + interfaz web (HTML/CSS/JS)
+├── app/                   # servidor FastAPI + interfaz web (HTML/CSS/JS) + modo presentación
 ├── fichas/                # base de fichas (JSON) y su esquema
 ├── data/fotos/            # dataset propio (no se sube al repositorio; ver Reproducibilidad)
 ├── data/desconocidos_externos/  # 226 objetos ajenos de Caltech-256 (CC BY 4.0)
@@ -161,7 +172,8 @@ Los scripts de documentación usan dependencias opcionales: `pip install -r requ
 
 | Problema | Solución |
 |---|---|
-| La cámara en vivo no aparece en el celular | Usar `--https` o tocar «Abrir cámara» (cámara nativa) |
+| La cámara en vivo no aparece en el celular | Usar `--https` (o `presentar.command`) o tocar «Abrir cámara» (cámara nativa) |
+| El celular no abre la página | El Wi-Fi puede aislar a los dispositivos: compartir internet desde el celular, conectar la compu a esa red y volver a ejecutar |
 | `verificar` avisa «una sola sesión» | Separar las fotos en `sesion1/`, `sesion2/` y `sesion3/` |
 | Muchos «no reconocido» en la demo | Sumar a `sesion1` fotos tomadas en las condiciones de la demo y correr `run.py entrenar --solo embeddings` |
 | Error al leer HEIC | `pip install pillow-heif` (ya está en `requirements.txt`) |
