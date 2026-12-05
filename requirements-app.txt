@@ -1,0 +1,11 @@
+# Mínimo para EJECUTAR la app con los modelos ya entrenados (models/), sin PyTorch (~150 MB).
+# Para entrenar o reproducir los resultados usar requirements.txt.
+numpy>=1.26
+pillow>=10.0
+pillow-heif>=0.16     # fotos .HEIC de iPhone
+pyyaml>=6.0
+onnxruntime>=1.18
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+cryptography>=42      # certificado HTTPS si el sistema no tiene openssl (Windows)

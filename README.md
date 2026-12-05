@@ -34,37 +34,63 @@ Pensada para personas con baja visión o adultos mayores. Proyecto Integrador de
 | R7 · Dataset propio | 648 fotos en 3 sesiones (`docs/protocolo_captura.md`); división por sesión en `src/datos.py` |
 | Accesibilidad | Lectura en voz alta (Web Speech API), vibración, `aria-live` y letra grande |
 
-## Instalación
+## Cómo ejecutarlo (5 minutos)
 
-Requiere Python 3.10 o superior. Se probó con Python 3.12 en macOS con Apple Silicon, con torch 2.15, timm 1.0, onnxruntime 1.32 y fastapi 0.165.
+Requiere **Python 3.10 a 3.13** y **Git**. Los modelos ya entrenados vienen en `models/`, así que para usar la app **no hace falta entrenar ni tener las fotos**. La instalación mínima no incluye PyTorch y ocupa unos 160 MB.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/Wylewis/reconocimiento-objetos-hogar.git
+```
+
+```bash
+cd reconocimiento-objetos-hogar
+```
 
 ```bash
 python3 -m venv .venv
 ```
 
 ```bash
+.venv/bin/pip install -r requirements-app.txt
+```
+
+```bash
+.venv/bin/python run.py app --https
+```
+
+**Windows** (PowerShell o CMD)
+
+```bat
+git clone https://github.com/Wylewis/reconocimiento-objetos-hogar.git
+cd reconocimiento-objetos-hogar
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -r requirements-app.txt
+.venv\Scripts\python run.py app --https
+```
+
+La terminal muestra dos direcciones:
+
+- **En la computadora:** abrir <https://localhost:8000>. El navegador avisa que el certificado no es de confianza, porque es autofirmado: elegir «Configuración avanzada» → «Continuar».
+- **En el celular**, conectado a la **misma red Wi-Fi**: abrir la dirección `https://192.168.x.x:8000` que muestra la terminal y aceptar la misma advertencia. Ahí aparece la cámara en vivo con el recuadro guía.
+- En Windows, la primera vez el firewall pregunta si Python puede usar la red: elegir **«Redes privadas»**. Si no, el celular no llega a la computadora.
+- Sin `--https` también funciona (`http://...:8000`), pero el celular no muestra la vista en vivo: abre la cámara nativa con el botón «Abrir cámara».
+- Para detener la app: `Ctrl + C` en la terminal.
+
+**Probar sin cámara:** en la pantalla de la cámara, «Subir imagen» acepta cualquier foto, por ejemplo las de `data/desconocidos_externos/`, que la app debe rechazar.
+
+## Instalación completa (para entrenar y reproducir los resultados)
+
+Se probó con Python 3.12 en macOS con Apple Silicon, con torch 2.15, timm 1.0, onnxruntime 1.32 y fastapi 0.165. Con una GPU NVIDIA, el código usa CUDA solo.
+
+```bash
 .venv/bin/pip install -r requirements.txt
 ```
 
-La primera vez se descargan de Hugging Face los pesos preentrenados de DINOv2 (~90 MB) y MobileNetV3 (~20 MB). Para correr **solo la app** no hace falta entrenar: `models/` ya incluye la galería, los modelos ONNX y los metadatos.
+La primera vez se descargan de Hugging Face los pesos preentrenados de DINOv2 (~90 MB) y MobileNetV3 (~20 MB).
 
 ## Uso
-
-**App:**
-
-```bash
-.venv/bin/python run.py app
-```
-
-- En la computadora: <http://localhost:8000>, con cámara en vivo.
-- En el celular, conectado a la misma red Wi-Fi: la dirección `http://192.168.x.x:8000` que muestra la terminal. Por `http`, el celular abre su cámara nativa.
-- Para tener la **cámara en vivo en el celular**, el navegador exige HTTPS:
-
-  ```bash
-  .venv/bin/python run.py app --https
-  ```
-
-  Genera un certificado autofirmado en `certs/`. En el celular hay que aceptar la advertencia de seguridad una vez.
 
 **Pipeline completo**, que requiere las fotos en `data/fotos/`:
 
